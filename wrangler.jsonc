@@ -1,0 +1,47 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "octopus-workflow",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-01-28",
+	"triggers": {
+		"crons": [
+			"0 * * * *" // run every hour at N:00
+		]
+	},
+	/**
+	 * Bindings
+	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+	 * databases, object storage, AI inference, real-time communication and more.
+	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+	 */
+	"d1_databases": [
+		{
+			"binding": "OCTOPUS_D1",
+			"database_name": "octopus-d1",
+			"database_id": "9d972105-57c7-4b63-859e-5aaa1c3e6fc8" 
+		}
+	],
+	"workflows": [
+		{
+			"name": "octopus-workflow",
+			"binding": "OCTOPUS_WORKFLOW",
+			"class_name": "OctopusWorkflow"
+		}
+	],
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1
+	},
+	"workers_dev": false
+	/**
+	 * Environment Variables
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 * Note: Use secrets to store sensitive data.
+	 * https://developers.cloudflare.com/workers/configuration/secrets/
+	 */
+	// "vars": {  "MY_VARIABLE": "production_value" }
+}
